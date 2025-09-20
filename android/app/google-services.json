@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "632951935514",
+    "project_id": "digioffiicer",
+    "storage_bucket": "digioffiicer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:632951935514:android:d7540d2d122201abec37a3",
+        "android_client_info": {
+          "package_name": "com.example.digiofficer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBNsZQdR6PWpE5l-bdlilXbI7mA2oS5XwI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
