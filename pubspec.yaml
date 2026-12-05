@@ -78,8 +78,10 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - Assets/Animations/farmerr.json
-    - Assets/Animations/loading tractor.json
+    - assets/Animations/farmerr.json
+    - assets/Animations/loading tractor.json
+    - assets/images/vrishTi_logo.png
+    - assets/images/vrishTi_text.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

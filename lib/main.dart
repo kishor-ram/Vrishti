@@ -1,13 +1,15 @@
+
 import 'package:digiofficer/Auth/auth_wrapper.dart';
-import 'package:digiofficer/Auth/login.dart';
+import 'package:digiofficer/splash_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp( MyApp());
+
+  // Start Flutter immediately.
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -16,26 +18,150 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Digital Krishi Officer',
+      title: 'Vrishti',
+
+      debugShowCheckedModeBanner: false,
+
       theme: ThemeData(
-        primarySwatch: MaterialColor(0xFF4CAF50, {
-          50: KrishiColors.lightGreen.withOpacity(0.1),
-          100: KrishiColors.lightGreen.withOpacity(0.2),
-          200: KrishiColors.lightGreen.withOpacity(0.3),
-          300: KrishiColors.lightGreen.withOpacity(0.4),
-          400: KrishiColors.lightGreen.withOpacity(0.5),
-          500: KrishiColors.primaryGreen,
-          600: KrishiColors.darkGreen.withOpacity(0.8),
-          700: KrishiColors.darkGreen.withOpacity(0.9),
-          800: KrishiColors.darkGreen,
-          900: Color(0xFF1B5E20),
-        }),
+        primaryColor: const Color(0xFF4CAF50),
+        scaffoldBackgroundColor: const Color(0xFFF9FFF9),
         fontFamily: 'Roboto',
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: AuthWrapper(),
-      debugShowCheckedModeBanner: false,
+
+      home: const StartupGate(),
     );
   }
 }
 
+class StartupGate extends StatefulWidget {
+  const StartupGate({super.key});
+
+  @override
+  State<StartupGate> createState() => _StartupGateState();
+}
+
+class _StartupGateState extends State<StartupGate> {
+
+  bool _firebaseReady = false;
+  bool _splashFinished = false;
+  bool _navigated = false;
+
+  Object? _firebaseError;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Firebase initializes while the splash animation plays.
+    _initializeFirebase();
+  }
+
+  Future<void> _initializeFirebase() async {
+    try {
+      await Firebase.initializeApp();
+
+      if (!mounted) return;
+
+      setState(() {
+        _firebaseReady = true;
+        _firebaseError = null;
+      });
+
+      _navigateIfReady();
+
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _firebaseError = error;
+        _firebaseReady = false;
+      });
+    }
+  }
+
+  void _onSplashFinished() {
+    _splashFinished = true;
+    _navigateIfReady();
+  }
+
+  void _navigateIfReady() {
+    if (!mounted ||
+        !_firebaseReady ||
+        !_splashFinished ||
+        _navigated) {
+      return;
+    }
+
+    _navigated = true;
+
+    Get.offAll(
+      () => AuthWrapper(),
+      transition: Transition.fadeIn,
+      duration: const Duration(milliseconds: 500),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    // Firebase initialization error.
+    if (_firebaseError != null) {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF9FFF9),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+
+                const Icon(
+                  Icons.cloud_off_rounded,
+                  size: 55,
+                  color: Color(0xFF075C32),
+                ),
+
+                const SizedBox(height: 18),
+
+                const Text(
+                  'Unable to connect',
+                  style: TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF075C32),
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                const Text(
+                  'Please check your internet connection and try again.',
+                  textAlign: TextAlign.center,
+                ),
+
+                const SizedBox(height: 22),
+
+                ElevatedButton(
+                  onPressed: () {
+                    setState(() {
+                      _firebaseError = null;
+                    });
+
+                    _initializeFirebase();
+                  },
+                  child: const Text('Retry'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Show animated splash immediately.
+    return VrishTiSplashScreen(
+      onFinished: _onSplashFinished,
+    );
+  }
+}

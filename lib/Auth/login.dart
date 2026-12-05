@@ -57,29 +57,18 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
       vsync: this,
     );
 
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeInOut,
-    ));
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _fadeController, curve: Curves.easeInOut),
+    );
 
-    _slideAnimation = Tween<Offset>(
-      begin: Offset(0, 0.5),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideController,
-      curve: Curves.elasticOut,
-    ));
+    _slideAnimation = Tween<Offset>(begin: Offset(0, 0.5), end: Offset.zero)
+        .animate(
+          CurvedAnimation(parent: _slideController, curve: Curves.elasticOut),
+        );
 
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _scaleController,
-      curve: Curves.bounceOut,
-    ));
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
+      CurvedAnimation(parent: _scaleController, curve: Curves.bounceOut),
+    );
   }
 
   void _startAnimations() {
@@ -128,9 +117,8 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
       );
 
       _showSnackBar('Login Successful!', KrishiColors.success);
-      
+
       // The AuthWrapper will handle navigation based on user type
-      
     } catch (e) {
       _showSnackBar(e.toString(), KrishiColors.error);
     } finally {
@@ -175,9 +163,7 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
               return SingleChildScrollView(
                 physics: BouncingScrollPhysics(),
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight,
-                  ),
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: IntrinsicHeight(
                     child: Padding(
                       padding: EdgeInsets.symmetric(
@@ -194,30 +180,16 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                               children: [
                                 ScaleTransition(
                                   scale: _scaleAnimation,
-                                  child: Container(
-                                    height: 100,
-                                    width: 100,
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        colors: [KrishiColors.primaryGreen, KrishiColors.darkGreen],
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                      ),
-                                      borderRadius: BorderRadius.circular(24),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: KrishiColors.primaryGreen.withOpacity(0.3),
-                                          blurRadius: 20,
-                                          offset: Offset(0, 10),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Icon(Icons.agriculture, size: 50, color: Colors.white),
+                                  child: Image.asset(
+                                    'assets/images/vrishTi_logo.png',
+                                    height: 150,
+                                    width: 150,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
-                                SizedBox(height: 16),
+                                SizedBox(height: 0),
                                 Text(
-                                  'Digital Krishi Officer',
+                                  'Vrishti',
                                   style: TextStyle(
                                     fontSize: isTablet ? 28 : 24,
                                     fontWeight: FontWeight.bold,
@@ -302,8 +274,7 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                                 Align(
                                   alignment: Alignment.centerRight,
                                   child: TextButton(
-                                    onPressed: () {
-                                    },
+                                    onPressed: () {},
                                     style: TextButton.styleFrom(
                                       padding: EdgeInsets.zero,
                                       minimumSize: Size(0, 30),
@@ -328,11 +299,13 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                                   children: [
                                     Text(
                                       "Don't have an account? ",
-                                      style: TextStyle(color: KrishiColors.lightText, fontSize: 13),
+                                      style: TextStyle(
+                                        color: KrishiColors.lightText,
+                                        fontSize: 13,
+                                      ),
                                     ),
                                     TextButton(
-                                      onPressed: () {
-                                      },
+                                      onPressed: () {},
                                       child: Text(
                                         'Register Now',
                                         style: TextStyle(
@@ -405,7 +378,9 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
               suffixIcon: isPassword
                   ? IconButton(
                       icon: Icon(
-                        isPasswordVisible ? Icons.visibility : Icons.visibility_off,
+                        isPasswordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
                         color: KrishiColors.lightText,
                       ),
                       onPressed: onPasswordToggle,
@@ -423,7 +398,10 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: KrishiColors.primaryGreen, width: 2),
+                borderSide: BorderSide(
+                  color: KrishiColors.primaryGreen,
+                  width: 2,
+                ),
               ),
             ),
           ),
